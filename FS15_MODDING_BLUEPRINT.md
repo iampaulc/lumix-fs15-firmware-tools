@@ -1,12 +1,20 @@
-# Panasonic Lumix DMC-FS15 — Reverse Engineering & Modding Blueprint
+# Panasonic Lumix DMC-FS15 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `FS15_130.bin` (v1.30, 6489600 bytes)
-- **MD5 (@0x040)**: `f354e682c4b56ff3c16d25f342973ed2` (verified)
-- **SHA-256 roundtrip**: `1733fd390007057b976227839677958648c9e437c347bf3deb3742c8f015afd1`
-- **SDRAM VMA**: `0x75be0000`
-- **Ghidra 12.2 C**: **5 875 functions** (99.97% clean, 254 015 lines, 6.15 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (11)
+- **Camera**: Panasonic Lumix DMC-FS15
+- **SoC / CPU**: Venus Engine IV (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `FS15_130.bin` (v1.30, `6489600` bytes / `0x630600`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `f354e682c4b56ff3c16d25f342973ed2` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `1733fd390007057b976227839677958648c9e437c347bf3deb3742c8f015afd1`
+- **SDRAM Load Address (VMA)**: `0x75be0000`
+- **Ghidra 12.2 C Decompilation**: **5 875 functions** (**99.97% clean**, 254 015 lines, 6.15 MB) in `decompiled/fs15_program_all.c`
+
+---
+
+## 2. Partition Table (11 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -22,7 +30,9 @@
 | `09` | `osddata` | `0x460600` | `0x180000` (1536 KB) | `0x004c0000` |
 | `10` | `frame_pack` | `0x5e0600` | `0x50000` (320 KB) | `0x00bd0000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: FS15 v1.30 ===
